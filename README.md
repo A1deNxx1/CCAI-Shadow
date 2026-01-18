@@ -145,7 +145,3 @@ The transparent 5-stage reasoning pipeline shows how AI interprets your shadow:
 - AI-generated cartoon illustration
 - Complete fairy tale story
 
----
-
-## 🙏 Acknowledgements
-Inspired by Xixiang's children's imagination and the power of multimodality.
