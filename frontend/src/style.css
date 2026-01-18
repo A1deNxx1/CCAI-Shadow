@@ -1,0 +1,461 @@
+:root {
+    /* Colors - Bright Cartoon Palette */
+    --bg-primary: #f0f9ff;
+    /* Light Sky Blue */
+    --bg-secondary: #ffffff;
+    /* White */
+    --text-primary: #334155;
+    /* Soft Dark Blue-Grey */
+    --text-secondary: #64748b;
+    --accent-primary: #38bdf8;
+    /* Bright Sky Blue (Doraemon-ish) */
+    --accent-secondary: #f472b6;
+    /* Soft Pink */
+    --accent-glow: rgba(56, 189, 248, 0.3);
+
+    /* Glassmorphism - Lighter */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-blur: 16px;
+
+    /* Spacing */
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 4rem;
+
+    /* Borders - Rounder and softer */
+    --radius-sm: 12px;
+    --radius-md: 24px;
+    --radius-lg: 32px;
+
+    /* Shadows - Soft and playful */
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 10px 15px -3px rgba(56, 189, 248, 0.15);
+    /* Tinted shadow */
+    --shadow-lg: 0 20px 25px -5px rgba(56, 189, 248, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    /* Happy sunny gradient */
+    background: linear-gradient(135deg, #e0f2fe 0%, #fff1f2 100%);
+}
+
+/* Header */
+header {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    font-size: 4rem;
+    /* Bigger and bolder */
+    font-weight: 800;
+    background: linear-gradient(to right, #0ea5e9, #ec4899);
+    /* Blue to Pink */
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: -0.05em;
+    filter: drop-shadow(0 4px 0px rgba(0, 0, 0, 0));
+    /* Removed drop shadow for cleaner look */
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Main Container */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+/* Upload Section */
+.upload-section {
+    background: var(--glass-bg);
+    border: 2px dashed var(--accent-primary);
+    /* Dashed border looks more playful */
+    backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.upload-section:hover {
+    border-color: var(--accent-secondary);
+    border-style: solid;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px) scale(1.01);
+}
+
+.upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    position: relative;
+    z-index: 1;
+}
+
+.upload-icon {
+    font-size: 4rem;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Bouncy transition */
+}
+
+.upload-section:hover .upload-icon {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.upload-btn {
+    background: linear-gradient(135deg, var(--accent-primary), #0ea5e9);
+    border: none;
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: 50px;
+    /* Bubbly pill shape */
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 10px rgba(56, 189, 248, 0.4);
+}
+
+.upload-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 15px rgba(56, 189, 248, 0.5);
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Results Section */
+.results-section {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: var(--spacing-lg);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    align-items: stretch;
+    /* Force equal height for columns */
+}
+
+.results-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.images-column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    height: 100%;
+    /* Fill the grid cell height */
+}
+
+.card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-md);
+    /* Add shadow to cards */
+}
+
+.image-card {
+    flex: 1;
+    /* Distribute height equally (1:1), or use 1.2 for one to make it larger */
+    /* If you want different ratios, set flex: 1 for top and flex: 1.2 for bottom, etc. */
+    /* Let's keep 1:1 for now as it's cleaner */
+    min-height: 0;
+    /* Important for scrollable flex items */
+}
+
+.image-display {
+    width: 100%;
+    /* aspect-ratio: 1; REMOVED to allow flex stretching */
+    background: var(--bg-primary);
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    margin-bottom: var(--spacing-md);
+    flex: 1;
+    /* Stretch to fill the card */
+    min-height: 0;
+    /* Important for nested flex scroll */
+}
+
+.story-content {
+    height: 100%;
+    /* min-height: 600px; REMOVED fixed min-height, let text push it */
+    min-height: 600px;
+    /* Still good to have a base minimum */
+    display: flex;
+    flex-direction: column;
+}
+
+.story-content h2 {
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-secondary);
+    font-size: 2rem;
+}
+
+.story-text {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 900px) {
+    .results-section {
+        grid-template-columns: 1fr;
+    }
+
+    .story-content {
+        min-height: auto;
+    }
+}
+
+/* Loading State */
+.loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl);
+}
+
+.loading.active {
+    display: flex;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    border-top-color: var(--accent-primary);
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Visualization */
+.reasoning-viz {
+    grid-column: 1 / -1;
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.reasoning-step {
+    border-left: 2px solid var(--accent-primary);
+    padding-left: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.7;
+}
+
+.reasoning-step.active {
+    opacity: 1;
+    font-weight: bold;
+}
+
+/* Mode Toggle Tabs */
+.mode-tabs {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.mode-tab {
+    background: var(--glass-bg);
+    border: 2px solid transparent;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--text-secondary);
+    font-family: inherit;
+}
+
+.mode-tab:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.mode-tab.active {
+    background: linear-gradient(135deg, var(--accent-primary), #0ea5e9);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+}
+
+/* Camera Section */
+.camera-section {
+    background: var(--glass-bg);
+    border: 2px solid var(--accent-primary);
+    backdrop-filter: blur(var(--glass-blur));
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.camera-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto var(--spacing-lg);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000;
+    aspect-ratio: 4/3;
+}
+
+#camera-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    /* Mirror for natural selfie experience */
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.camera-overlay.flash {
+    animation: camera-flash 0.3s ease-out;
+}
+
+@keyframes camera-flash {
+    0% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.camera-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.camera-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    color: white;
+    padding: var(--spacing-md) var(--spacing-xl);
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+    font-family: inherit;
+}
+
+.camera-btn:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 15px rgba(16, 185, 129, 0.5);
+}
+
+.camera-btn.stop {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+}
+
+.camera-btn.stop:hover {
+    box-shadow: 0 8px 15px rgba(239, 68, 68, 0.5);
+}
+
+.keyboard-hint {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-size: 1rem;
+    animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hint {
+
+    0%,
+    100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.02);
+    }
+}
+
+kbd {
+    background: linear-gradient(135deg, var(--accent-primary), #0ea5e9);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

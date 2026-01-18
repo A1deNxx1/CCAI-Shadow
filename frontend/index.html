@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Stories | AI Creativity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Shadow Stories</h1>
+            <p class="subtitle">Transform your shadows into magical tales and illustrations powered by Multimodal AI.
+            </p>
+        </header>
+
+        <main>
+            <!-- Mode Toggle Tabs -->
+            <div class="mode-tabs">
+                <button class="mode-tab active" data-mode="upload" id="tab-upload">
+                    📤 Upload Photo
+                </button>
+                <button class="mode-tab" data-mode="camera" id="tab-camera">
+                    📷 Camera Capture
+                </button>
+            </div>
+
+            <!-- Upload Section -->
+            <section class="upload-section" id="drop-zone">
+                <div class="upload-content">
+                    <div class="upload-icon">📷</div>
+                    <h3>Upload a Shadow Image</h3>
+                    <p>Drag & drop or click to browse</p>
+                    <button class="upload-btn" onclick="document.getElementById('file-input').click()">Choose
+                        File</button>
+                    <input type="file" id="file-input" accept="image/*">
+                </div>
+            </section>
+
+            <!-- Camera Section -->
+            <section class="camera-section" id="camera-section" style="display: none;">
+                <div class="camera-container">
+                    <video id="camera-preview" autoplay playsinline></video>
+                    <canvas id="capture-canvas" style="display: none;"></canvas>
+                    <div class="camera-overlay" id="camera-flash"></div>
+                </div>
+                <div class="camera-controls">
+                    <div class="keyboard-hint" id="keyboard-hint">
+                        Press <kbd>SPACE</kbd> to capture shadow
+                    </div>
+                    <p class="camera-status" id="camera-status">Initializing camera...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

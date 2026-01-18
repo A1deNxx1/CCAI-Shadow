@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Stories | Results</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Shadow Stories</h1>
+            <p class="subtitle">AI Reasoning & Creative Output</p>
+        </header>
+
+        <main>
+            <!-- Back Button -->
+            <a href="/" class="back-btn" id="back-btn">← Capture Another Shadow</a>
+
+            <!-- Loading State -->
+            <div class="loading" id="loading-indicator">
+                <div class="spinner"></div>
+                <p id="loading-text">AI is dreaming up a story...</p>
+            </div>
+
+            <!-- AI Reasoning Visualization -->
+            <section class="reasoning-pipeline" id="reasoning-pipeline" style="display: none;">
+                <h2>🧠 AI Reasoning Process</h2>
+
+                <!-- Stage 1: Shadow Parsing -->
+                <div class="reasoning-stage" id="stage-shadow-parsing">
+                    <div class="stage-header" onclick="toggleStage('shadow-parsing')">
+                        <span class="stage-icon">🔍</span>
+                        <span class="stage-title">Shadow Parsing</span>
+                        <span class="stage-status" id="status-shadow-parsing">⏳</span>
+                        <span class="stage-toggle">▼</span>
+                    </div>
+                    <div class="stage-content" id="content-shadow-parsing">
+                        <pre class="json-display" id="json-shadow-parsing"></pre>
+                    </div>
+                </div>
+
+                <!-- Stage 2: Concept Proposal -->
+                <div class="reasoning-stage" id="stage-concept-proposal">
+                    <div class="stage-header" onclick="toggleStage('concept-proposal')">
+                        <span class="stage-icon">💡</span>
+                        <span class="stage-title">Concept Proposal</span>
+                        <span class="stage-status" id="status-concept-proposal">⏳</span>
+                        <span class="stage-toggle">▼</span>
+                    </div>
+                    <div class="stage-content" id="content-concept-proposal">
+                        <pre class="json-display" id="json-concept-proposal"></pre>
+                    </div>
+                </div>
+
+                <!-- Stage 3: Image Prompt -->
+                <div class="reasoning-stage" id="stage-image-prompt">
+                    <div class="stage-header" onclick="toggleStage('image-prompt')">
+                        <span class="stage-icon">🎨</span>
+                        <span class="stage-title">Image Prompt</span>
+                        <span class="stage-status" id="status-image-prompt">⏳</span>
+                        <span class="stage-toggle">▼</span>
+                    </div>
+                    <div class="stage-content" id="content-image-prompt">
+                        <pre class="json-display" id="json-image-prompt"></pre>
+                    </div>
+                </div>
+
+                <!-- Stage 4: Story Outline -->
+                <div class="reasoning-stage" id="stage-story-outline">
+                    <div class="stage-header" onclick="toggleStage('story-outline')">
+                        <span class="stage-icon">📝</span>
+                        <span class="stage-title">Story Outline</span>
+                        <span class="stage-status" id="status-story-outline">⏳</span>
+                        <span class="stage-toggle">▼</span>
+                    </div>
+                    <div class="stage-content" id="content-story-outline">
+                        <pre class="json-display" id="json-story-outline"></pre>
+                    </div>
+                </div>
+
+                <!-- Stage 5: Final Output -->
+                <div class="reasoning-stage" id="stage-final">
+                    <div class="stage-header" onclick="toggleStage('final')">
+                        <span class="stage-icon">✨</span>
+                        <span class="stage-title">Final Story</span>
+                        <span class="stage-status" id="status-final">⏳</span>
+                        <span class="stage-toggle">▼</span>
+                    </div>
+                    <div class="stage-content expanded" id="content-final">
+                        <!-- Final content will be shown here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Display -->
+            <section class="results-section" id="results-section">
+                <!-- Left Column: Images -->
+                <div class="images-column">
+                    <div class="card image-card">
+                        <img id="original-image" class="image-display" src="" alt="Original Shadow">
+                        <p>Original Shadow</p>
+                    </div>
+
+                    <div class="card image-card">
+                        <div id="ai-image-container" class="image-display"
+                            style="display: flex; align-items: center; justify-content: center; background: var(--bg-primary);">
+                            <span style="opacity: 0.5;">Generating...</span>
+                        </div>
+                        <p>AI Imagination</p>
+                    </div>
+                </div>
+
+                <!-- Right Column: Story -->
+                <div class="card story-content">
+                    <h2>The Story</h2>
+                    <div id="story-text" class="story-text"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="/src/results.js"></script>
+</body>
+
+</html>

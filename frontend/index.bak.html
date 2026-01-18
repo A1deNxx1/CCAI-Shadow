@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Stories | AI Creativity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Shadow Stories</h1>
+        <p class="subtitle">Transform your shadows into magical tales and illustrations powered by Multimodal AI.</p>
+    </header>
+
+    <main>
+        <!-- Upload Section -->
+        <section class="upload-section" id="drop-zone">
+            <div class="upload-content">
+                <div class="upload-icon">📷</div>
+                <h3>Upload a Shadow Image</h3>
+                <p>Drag & drop or click to browse</p>
+                <button class="upload-btn" onclick="document.getElementById('file-input').click()">Choose File</button>
+                <input type="file" id="file-input" accept="image/*">
+            </div>
+        </section>
+
+        <!-- Loading / Progress -->
+        <div class="loading" id="loading-indicator">
+            <div class="spinner"></div>
+            <p>AI is dreaming up a story...</p>
+        </div>
+
+        <!-- Reasoning Visualization -->
+        <section class="reasoning-viz" id="reasoning-section" style="display: none;">
+            <h3>AI Reasoning Process</h3>
+            <div id="reasoning-steps"></div>
+        </section>
+
+        <!-- Results Display -->
+        <section class="results-section" id="results-section">
+            <div class="card">
+                <img id="original-image" class="image-display" src="" alt="Original Shadow">
+                <p>Original Shadow</p>
+            </div>
+
+            <div class="card">
+                <div id="ai-image-container" class="image-display"
+                    style="display: flex; align-items: center; justify-content: center; background: var(--bg-primary);">
+                    <span style="opacity: 0.5;">Waiting for magic...</span>
+                </div>
+                <!-- <img id="generated-image" class="image-display" src="" alt="AI Imagination" style="display: none;"> -->
+                <p>AI Imagination</p>
+            </div>
+
+            <div class="card story-content" style="grid-column: 1 / -1;">
+                <h2>The Story</h2>
+                <div id="story-text" class="story-text"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

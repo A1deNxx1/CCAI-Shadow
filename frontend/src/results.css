@@ -1,0 +1,234 @@
+/* Results Page Specific Styles */
+
+/* Back Button */
+.back-btn {
+    display: inline-block;
+    color: var(--accent-primary);
+    text-decoration: none;
+    font-weight: 600;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+    margin-bottom: var(--spacing-lg);
+}
+
+.back-btn:hover {
+    background: var(--glass-bg);
+    transform: translateX(-4px);
+}
+
+/* Reasoning Pipeline */
+.reasoning-pipeline {
+    background: var(--glass-bg);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    backdrop-filter: blur(var(--glass-blur));
+}
+
+.reasoning-pipeline h2 {
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+    font-size: 1.5rem;
+}
+
+/* Reasoning Stage */
+.reasoning-stage {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+
+.reasoning-stage.completed {
+    border-color: #10b981;
+}
+
+.reasoning-stage.collapsed .stage-content {
+    max-height: 0;
+    padding: 0 var(--spacing-md);
+}
+
+.stage-header {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-md);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    gap: var(--spacing-sm);
+}
+
+.stage-header:hover {
+    background: rgba(56, 189, 248, 0.1);
+}
+
+.stage-icon {
+    font-size: 1.3rem;
+}
+
+.stage-title {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.stage-status {
+    font-size: 1.1rem;
+    min-width: 30px;
+    text-align: center;
+}
+
+.stage-toggle {
+    color: var(--text-secondary);
+    transition: transform 0.3s ease;
+}
+
+.reasoning-stage.collapsed .stage-toggle {
+    transform: rotate(-90deg);
+}
+
+.stage-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 var(--spacing-md);
+    transition: all 0.3s ease;
+}
+
+.stage-content.expanded {
+    max-height: 500px;
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--glass-border);
+}
+
+/* JSON Display */
+.json-display {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    font-family: 'Fira Code', 'Monaco', monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* Final Summary */
+.final-summary {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(244, 114, 182, 0.1));
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    border-left: 4px solid var(--accent-primary);
+}
+
+.final-summary p {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.final-summary p:last-child {
+    margin-bottom: 0;
+}
+
+.final-summary strong {
+    color: var(--accent-primary);
+}
+
+/* ========== Compact Stage Content ========== */
+
+.compact-stage {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 0;
+    line-height: 1.6;
+}
+
+.compact-text {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.compact-divider {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.compact-reason {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+/* Inline Tags */
+.inline-tag {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(59, 130, 246, 0.15));
+    color: var(--accent-primary);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.mood-inline {
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.15), rgba(167, 139, 250, 0.15));
+    color: #f472b6;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.concept-inline {
+    font-weight: 700;
+    color: #10b981;
+    font-size: 1rem;
+}
+
+.style-inline {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.15));
+    color: #fbbf24;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-left: auto;
+}
+
+.keyword-tag {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    border: 1px solid var(--glass-border);
+}
+
+.moral-inline {
+    color: var(--accent-primary);
+    font-size: 0.9rem;
+    font-style: italic;
+    margin-left: auto;
+}
+
+/* Animation for stages appearing */
+@keyframes stageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reasoning-stage.completed {
+    animation: stageAppear 0.4s ease-out;
+}
